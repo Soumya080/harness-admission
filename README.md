@@ -106,7 +106,9 @@ PACE (arXiv 2606.08106) · SEA: Self-Evolving Agents with Anytime-Valid Certific
 Dwork et al., *Generalization in Adaptive Data Analysis and Holdout Reuse* (2015) · Blum & Hardt, *The Ladder* (2015) ·
 Bertran, Roth & Wu, *What Fits (Into Few Tokens) Doesn't Overfit* (arXiv 2606.11045)
 
-## Related note
+## Related notes
+[Could judge recall alone explain a language hazard ratio in STING?](docs/note_sting_judge.md): language-dependent judge recall vs language differences in multi-turn agent red-teaming (`audits/sting_judge_recall.py`).
+
 [How small a regression can a re-audit detect?](docs/note_reaudit.md): a power analysis of re-running a published LLM-RAG safety audit after each system change (`audits/reaudit_power.py`).
 
 ## License
