@@ -1,3 +1,7 @@
+> **In short.** On GSM-Hard, starting from a normal prompt, none of 30 proposed prompt edits beat the base beyond audit
+> noise, yet greedy keep-if-better acceptance committed 11 per run and its log claimed +66 points of improvement (real: +1);
+> an anytime-valid gate (PACE) made 0.1 commits. On GSM8K, with one large real gain available, greedy claimed +112 points
+> where a 400-item audit confirmed +69. A 100-question validation set picks the worse of two good prompts 36% of the time.
 # harness-admission
 
 **When should an automated edit to an LLM's prompt or harness be accepted?**
