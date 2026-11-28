@@ -1,0 +1,32 @@
+base audit acc 0.512 | best edit 0.557 | edits 35
+    regime  n_dev    gate  commits  commits_sd  helpful_pct  null_pct  harmful_pct  final_gain  final_gain_sd   cost
+controlled     20  greedy      1.9         1.0          5.6      91.3          3.0         0.9            1.7  700.0
+controlled     20 mcnemar      0.1         0.3          3.2      96.8          0.0         0.1            0.6  700.0
+controlled     20    pace      0.0         0.0          0.0       0.0          0.0         0.0            0.0  700.0
+controlled     40  greedy      2.5         1.0          6.4      90.1          3.5         1.2            1.7 1400.0
+controlled     40 mcnemar      0.3         0.5          6.8      93.2          0.0         0.3            1.0 1400.0
+controlled     40    pace      0.0         0.2          8.2      91.8          0.0         0.1            0.5 1399.7
+controlled    100  greedy      2.9         1.1          6.7      89.6          3.7         1.5            1.5 3500.0
+controlled    100 mcnemar      0.5         0.5          6.0      94.0          0.0         0.8            1.4 3500.0
+controlled    100    pace      0.4         0.5          5.4      94.6          0.0         0.5            1.2 3487.7
+stochastic     20  greedy     10.1         3.3          7.4      86.2          6.4         1.0            1.9  700.0
+stochastic     20 mcnemar      0.2         0.4          8.9      90.5          0.6         0.1            0.8  700.0
+stochastic     20    pace      0.0         0.0          0.0     100.0          0.0         0.0            0.1  700.0
+stochastic     40  greedy     11.2         3.6          8.0      84.7          7.3         1.1            2.0 1400.0
+stochastic     40 mcnemar      0.4         0.6         10.4      88.1          1.5         0.4            1.2 1400.0
+stochastic     40    pace      0.1         0.3          6.8      93.2          0.0         0.1            0.6 1399.5
+stochastic    100  greedy     10.8         3.7          9.1      84.0          6.9         1.6            2.2 3500.0
+stochastic    100 mcnemar      0.6         0.7         20.4      79.1          0.5         0.9            1.7 3500.0
+stochastic    100    pace      0.4         0.6         19.8      79.5          0.7         0.6            1.5 3484.9
+         variant  commits  commits_sd  helpful_pct  null_pct  harmful_pct  final_gain  final_gain_sd   cost
+          greedy     11.2         3.6          8.0      84.7          7.3         1.1            2.0 1400.0
+         mcnemar      0.4         0.6         10.4      88.1          1.5         0.4            1.2 1400.0
+            pace      0.1         0.3          6.8      93.2          0.0         0.1            0.6 1399.5
+        pace_fut      0.1         0.3          6.8      93.2          0.0         0.1            0.6 1326.2
+        pace_l25      0.0         0.0          0.0       0.0          0.0         0.0            0.0 1400.0
+        pace_l75      0.4         0.6          8.6      91.1          0.3         0.3            1.2 1395.7
+        pace_a10      0.4         0.6          8.4      91.1          0.5         0.3            1.2 1395.7
+       ladder_02     11.2         3.6          8.0      84.7          7.3         1.1            2.0 1400.0
+       ladder_05      3.6         2.1          9.2      85.8          5.0         1.3            2.0 1400.0
+       ladder_10      1.0         1.0          8.7      89.1          2.2         0.7            1.6 1400.0
+greedy_fresh_dev     13.3         3.1          7.6      85.2          7.2         1.0            1.9 1400.0

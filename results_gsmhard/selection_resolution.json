@@ -1,0 +1,24 @@
+{
+ "good_prompts": 36,
+ "good_threshold_acc": 0.458,
+ "median_discordance": 0.152,
+ "median_true_gap_pts": 1.7,
+ "resolution": {
+  "40": {
+   "paired_se_pts": 6.2,
+   "ci95_halfwidth_pts": 12.1,
+   "mde_80pct_power_pts": 17.3
+  },
+  "100": {
+   "paired_se_pts": 3.9,
+   "ci95_halfwidth_pts": 7.7,
+   "mde_80pct_power_pts": 10.9
+  },
+  "400": {
+   "paired_se_pts": 2.0,
+   "ci95_halfwidth_pts": 3.8,
+   "mde_80pct_power_pts": 5.5
+  }
+ },
+ "picks_worse_at_n100_pct": 35.6
+}

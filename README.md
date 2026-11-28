@@ -55,6 +55,30 @@ What the ablations (`results/ablations.csv`) show:
 Limitations: one model, one task, one obvious handicap, one proposer run. At n = 100 PACE's helpful share drops to
 77% because it separates near-equal edits that a 400-item audit cannot resolve; that is a limit of the audit, not of the gate.
 
+
+## GSM-Hard, clean start (no handicap)
+
+Same pipeline on GSM-Hard (TRPrompt's benchmark), starting from the normal prompt with no planted handicap
+(`results_gsmhard/`, notebook `colab_gsmhard.ipynb`, Tesla T4). Base audit accuracy 51.2%. None of the 30 proposed
+edits beat the base beyond audit noise: audit gains range from −3.0 to +3.3 points (median −0.1; audit 95% CI ≈ ±4).
+1,000 replayed runs, stochastic regime, dev n = 40:
+
+| Gate | Commits per run | Claimed gain | Real gain | Harmful commits |
+|---|---|---|---|---|
+| Greedy | 11.2 | +65.6 pts | +1.1 pts | 7.3% |
+| McNemar | 0.4 | +6.6 pts | +0.4 pts | 1.5% |
+| **PACE** | **0.1** | **+1.9 pts** | **+0.1 pts** | **0%** |
+
+- With no real improvement available, greedy still commits 11 edits per run and its log claims +66 points.
+- A fresh dev set per candidate does not help greedy (13.3 commits): the errors are evaluation noise, not reuse.
+- Validation resolution (`results_gsmhard/selection_resolution.json`): good prompts differ by a median 1.7 points;
+  a 100-question validation set (TRPrompt's size on GSM-Hard) detects only ~11-point differences at 80% power and picks
+  the worse of two prompts 36% of the time.
+- "Helpful %" is uninformative here because almost no edit is truly helpful; read claimed vs real and harmful commits.
+
+Together the two settings cover both ends: one large real gain (GSM8K, handicap) and none (GSM-Hard, clean start).
+In both, greedy's log claims far more improvement than an audit confirms, and the valid gate's claims match it.
+
 ## Next
 A proposed follow-up on selection in iterative prompt optimizers: [docs/proposal_dlab.md](docs/proposal_dlab.md).
 

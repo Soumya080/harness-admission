@@ -18,6 +18,10 @@ proposer, 1,000 optimization runs replayed from real outputs; [results](../READM
 - Greedy keep-if-better acceptance **claimed +112 points** of improvement where the audit confirmed **+69**; after the
   first real fix it claimed +55, of which about 6 were real. An anytime-valid gate (PACE) claimed what the audit confirmed.
 
+On GSM-Hard itself, starting from a normal prompt (`results_gsmhard/`): none of 30 proposed edits beat the base
+beyond audit noise, yet greedy committed 11 per run and **claimed +66 points (real: +1)**; good prompts differ by a median
+1.7 points and a 100-question validation set **picks the worse of two 36% of the time**.
+
 My setting differs from TRPrompt's (a smaller model; prompt edits rather than a trained prompt model). Whether the
 same gap appears in TRPrompt's selection steps is the open question.
 
