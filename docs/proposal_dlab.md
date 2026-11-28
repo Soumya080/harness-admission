@@ -34,6 +34,21 @@ same gap appears in TRPrompt's selection steps is the open question.
 | 9–10 | Cost: how many validation questions does each gate need to make the same decisions (sequential stopping)? | Cost–accuracy curve |
 | 11–12 | Write-up; release code and outcome matrices. | Short paper draft and public repository |
 
+## A second idea: rectified, anytime-valid prompt selection
+dlab's *Valid Survey Simulations with Limited Human Data* (ACL 2026) shows that LLM-simulated answers alone are
+biased by 24–86%, and that rectifying them with a small set of human responses brings the bias below 5%, with
+effective sample size gains of up to 14%. Prompt selection has the same structure: a cheap judge or proxy can score
+candidate prompts on a large unlabeled pool, and a small verified split can correct the proxy's bias.
+
+**Idea.** Score candidates with the proxy on many questions, rectify with the small verified split, and feed the
+rectified paired difference into an anytime-valid commit gate.
+
+**What I expect, honestly.** Rectification mainly removes *bias*; how much it reduces *variance* depends on how well
+the proxy tracks correctness. A 14% gain in effective sample size would only shrink the ~11-point detectable
+difference on a 100-question split to about 10 points. So the question is not whether rectification makes small
+validation sets sufficient, but **how good a proxy must be for rectified selection to beat simply labelling more
+questions**, and whether a biased proxy without rectification makes selection worse than the noisy 100-question split.
+
 ## What already exists
 A tested pipeline (vLLM executor, proposer, cached outcome matrices, greedy/McNemar/PACE gates, replay simulator, 20 tests):
 [github.com/Soumya080/harness-admission](https://github.com/Soumya080/harness-admission).
